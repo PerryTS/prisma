@@ -1,0 +1,24 @@
+# Build artifacts
+native/target/
+*.o
+_perry_stubs.*
+
+# Compiled test binaries
+test_crud
+test_raw
+test_filters
+test_bulk
+test_pagination
+test_transactions
+test_errors
+test_minimal
+test_tx_debug
+
+# Perry output
+*.o
+
+# Node
+node_modules/
+
+# OS
+.DS_Store

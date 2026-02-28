@@ -1,0 +1,47 @@
+{
+  "name": "perry-prisma",
+  "version": "1.0.0",
+  "description": "Perry native package for Prisma ORM (replaces @prisma/client with sqlx-backed native implementation)",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "license": "MIT",
+  "perry": {
+    "nativeLibrary": {
+      "module": "perry-prisma",
+      "functions": [
+        { "name": "prisma_connect",           "params": ["i64"],        "returns": "i64" },
+        { "name": "prisma_disconnect",        "params": ["i64"],        "returns": "i64" },
+        { "name": "prisma_execute",           "params": ["i64"], "returns": "i64" },
+        { "name": "prisma_transaction_begin", "params": ["i64"],        "returns": "i64" },
+        { "name": "prisma_transaction_end",   "params": ["i64"], "returns": "i64" }
+      ],
+      "targets": {
+        "macos": {
+          "crate": "native/",
+          "lib": "libperry_prisma.a"
+        },
+        "linux": {
+          "crate": "native/",
+          "lib": "libperry_prisma.a"
+        },
+        "ios": {
+          "crate": "native/",
+          "lib": "libperry_prisma.a",
+          "frameworks": ["Security", "SystemConfiguration"]
+        },
+        "android": {
+          "crate": "native/",
+          "lib": "libperry_prisma.a"
+        },
+        "windows": {
+          "crate": "native/",
+          "lib": "perry_prisma.lib",
+          "libs": ["ws2_32", "crypt32", "secur32", "ncrypt", "userenv", "ntdll", "bcrypt"]
+        }
+      }
+    }
+  }
+}
